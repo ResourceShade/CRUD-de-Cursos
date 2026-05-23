@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Curso</title>
+</head>
+<body>
+
+<h2>Novo Curso</h2>
+
+<form th:action="@{/cursos}" method="post" th:object="${curso}">
+
+    <div>
+        <label>Nome:</label>
+        <input type="text" th:field="*{name}" />
+    </div>
+
+    <div>
+        <label>Categoria:</label>
+        <input type="text" th:field="*{category}" />
+    </div>
+
+    <div>
+        <label>Professor:</label>
+        <input type="text" th:field="*{professor}" />
+    </div>
+
+    <button type="submit">Salvar</button>
+
+</form>
+
+<br>
+
+<a th:href="@{/cursos}">Voltar</a>
+
+</body>
+</html>

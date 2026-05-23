@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Cursos</title>
+</head>
+<body>
+
+<h2>Lista de Cursos</h2>
+
+<a th:href="@{/cursos/novo}">Novo Curso</a>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Professor</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="curso : ${cursos}">
+            <td th:text="${curso.name}"></td>
+            <td th:text="${curso.category}"></td>
+            <td th:text="${curso.professor}"></td>
+            <td th:text="${curso.active != null and curso.active ? 'Ativo' : 'Inativo'}"></td>
+
+            <td>
+                <!-- DETALHES -->
+                <a th:href="@{/cursos/{id}(id=${curso.id})}">Ver</a>
+
+                <!-- TOGGLE (frontend controller -> chama API /active) -->
+                <form th:action="@{/cursos/{id}/active(id=${curso.id})}" method="post" style="display:inline;">
+                    <button type="submit">Toggle</button>
+                </form>
+
+                <!-- DELETE -->
+                <form th:action="@{/cursos/{id}/delete(id=${curso.id})}" method="post" style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes do Curso</title>
+</head>
+<body>
+
+<h2>Detalhes do Curso</h2>
+
+<p><b>Nome:</b> <span th:text="${curso.name}"></span></p>
+
+<a th:href="@{/cursos}">Voltar</a>
+
+</body>
+</html>
